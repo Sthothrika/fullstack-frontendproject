@@ -1,0 +1,50 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Provider } from "react-redux";
+import { store } from "@/store";
+import Index from "./pages/Index";
+import NotFound from "./pages/NotFound";
+import CourseCatalog from "./pages/CourseCatalog";
+import CourseDetail from "./pages/CourseDetail";
+import CheckoutPage from "./pages/CheckoutPage";
+import TrainerProfile from "./pages/TrainerProfile";
+import ProtectedRoute from "./components/ProtectedRoute";
+import DashboardLayout from "./components/DashboardLayout";
+// Auth pages
+import StudentLogin from "./pages/auth/StudentLogin";
+import TrainerLogin from "./pages/auth/TrainerLogin";
+import AdminLogin from "./pages/auth/AdminLogin";
+import StudentSignup from "./pages/auth/StudentSignup";
+import TrainerSignup from "./pages/auth/TrainerSignup";
+// Student pages
+import StudentDashboard from "./pages/student/StudentDashboard";
+import StudentCourses from "./pages/student/StudentCourses";
+import StudentCalendar from "./pages/student/StudentCalendar";
+import StudentCertificates from "./pages/student/StudentCertificates";
+import StudentNotifications from "./pages/student/StudentNotifications";
+import StudentSuggestions from "./pages/student/StudentSuggestions";
+import QuizPage from "./pages/student/QuizPage";
+import LeaderboardPage from "./pages/student/LeaderboardPage";
+import LearningHub from "./pages/student/LearningHub";
+// Trainer pages
+import TrainerDashboard from "./pages/trainer/TrainerDashboard";
+import TrainerCourses from "./pages/trainer/TrainerCourses";
+import TrainerStudents from "./pages/trainer/TrainerStudents";
+import TrainerAnalytics from "./pages/trainer/TrainerAnalytics";
+import TrainerForum from "./pages/trainer/TrainerForum";
+import CourseManagementCenter from "./pages/trainer/CourseManagementCenter";
+// Admin pages
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminCourses from "./pages/admin/AdminCourses";
+import AdminUsers from "./pages/admin/AdminUsers";
+import AdminAnalytics from "./pages/admin/AdminAnalytics";
+import AdminSuggestions from "./pages/admin/AdminSuggestions";
+import AdminForum from "./pages/admin/AdminForum";
+import AdminCertificates from "./pages/admin/AdminCertificates";
+const queryClient = new QueryClient();
+const App = () => (_jsx(Provider, { store: store, children: _jsx(QueryClientProvider, { client: queryClient, children: _jsxs(TooltipProvider, { children: [_jsx(Toaster, {}), _jsx(Sonner, {}), _jsx(BrowserRouter, { children: _jsxs(Routes, { children: [_jsx(Route, { path: "/", element: _jsx(Index, {}) }), _jsx(Route, { path: "/login", element: _jsx(Navigate, { to: "/login/student", replace: true }) }), _jsx(Route, { path: "/login/student", element: _jsx(StudentLogin, {}) }), _jsx(Route, { path: "/login/trainer", element: _jsx(TrainerLogin, {}) }), _jsx(Route, { path: "/login/admin", element: _jsx(AdminLogin, {}) }), _jsx(Route, { path: "/signup/student", element: _jsx(StudentSignup, {}) }), _jsx(Route, { path: "/signup/trainer", element: _jsx(TrainerSignup, {}) }), _jsx(Route, { path: "/courses", element: _jsx(CourseCatalog, {}) }), _jsx(Route, { path: "/course/:courseId", element: _jsx(CourseDetail, {}) }), _jsx(Route, { path: "/checkout/:courseId", element: _jsx(CheckoutPage, {}) }), _jsx(Route, { path: "/trainer-profile/:trainerId", element: _jsx(TrainerProfile, {}) }), _jsxs(Route, { path: "/student", element: _jsx(ProtectedRoute, { allowedRoles: ["student"], children: _jsx(DashboardLayout, {}) }), children: [_jsx(Route, { index: true, element: _jsx(StudentDashboard, {}) }), _jsx(Route, { path: "courses", element: _jsx(StudentCourses, {}) }), _jsx(Route, { path: "calendar", element: _jsx(StudentCalendar, {}) }), _jsx(Route, { path: "leaderboard", element: _jsx(LeaderboardPage, {}) }), _jsx(Route, { path: "certificates", element: _jsx(StudentCertificates, {}) }), _jsx(Route, { path: "notifications", element: _jsx(StudentNotifications, {}) }), _jsx(Route, { path: "suggestions", element: _jsx(StudentSuggestions, {}) }), _jsx(Route, { path: "learning-hub/:id", element: _jsx(LearningHub, {}) }), _jsx(Route, { path: "quiz/:courseId", element: _jsx(QuizPage, {}) })] }), _jsxs(Route, { path: "/trainer", element: _jsx(ProtectedRoute, { allowedRoles: ["trainer"], children: _jsx(DashboardLayout, {}) }), children: [_jsx(Route, { index: true, element: _jsx(TrainerDashboard, {}) }), _jsx(Route, { path: "courses", element: _jsx(TrainerCourses, {}) }), _jsx(Route, { path: "students", element: _jsx(TrainerStudents, {}) }), _jsx(Route, { path: "analytics", element: _jsx(TrainerAnalytics, {}) }), _jsx(Route, { path: "forum", element: _jsx(TrainerForum, {}) }), _jsx(Route, { path: "course-manage/:id", element: _jsx(CourseManagementCenter, {}) })] }), _jsxs(Route, { path: "/admin", element: _jsx(ProtectedRoute, { allowedRoles: ["admin"], children: _jsx(DashboardLayout, {}) }), children: [_jsx(Route, { index: true, element: _jsx(AdminDashboard, {}) }), _jsx(Route, { path: "courses", element: _jsx(AdminCourses, {}) }), _jsx(Route, { path: "users", element: _jsx(AdminUsers, {}) }), _jsx(Route, { path: "analytics", element: _jsx(AdminAnalytics, {}) }), _jsx(Route, { path: "suggestions", element: _jsx(AdminSuggestions, {}) }), _jsx(Route, { path: "forum", element: _jsx(AdminForum, {}) }), _jsx(Route, { path: "certificates", element: _jsx(AdminCertificates, {}) })] }), _jsx(Route, { path: "*", element: _jsx(NotFound, {}) })] }) })] }) }) }));
+export default App;
